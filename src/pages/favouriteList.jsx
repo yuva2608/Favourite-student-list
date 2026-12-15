@@ -1,21 +1,6 @@
 import StudentCard from "../components/studentCard";
 
 function FavouriteList({ favourites, onRemoveFavourite }) {
-  const favouriteCards = [];
-
-  favourites.forEach((student) => {
-    favouriteCards.push(
-      <StudentCard
-        key={student.id}
-        student={student}
-        buttonText="Delete"
-        buttonStyle="bg-red-600 hover:bg-red-700 cursor-pointer"
-        isDisabled={false}
-        onAction={() => onRemoveFavourite(student.id)}
-      />,
-    );
-  });
-
   return (
     <div>
       <h3 className="text-lg font-bold text-slate-800 mb-4">
@@ -27,7 +12,18 @@ function FavouriteList({ favourites, onRemoveFavourite }) {
           No favourite students added yet.
         </div>
       ) : (
-        <div className="flex flex-col gap-3">{favouriteCards}</div>
+        <div className="flex flex-col gap-3">
+          {favourites.map((student) => (
+            <StudentCard
+              key={student.id}
+              student={student}
+              buttonText="Delete"
+              buttonStyle="bg-red-600 hover:bg-red-700 cursor-pointer"
+              isDisabled={false}
+              onAction={() => onRemoveFavourite(student.id)}
+            />
+          ))}
+        </div>
       )}
     </div>
   );

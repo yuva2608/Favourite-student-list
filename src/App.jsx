@@ -9,15 +9,38 @@ function App() {
   const [favourites, setFavourites] = useState([]);
 
   const addToFavourite = (student) => {
-    const alreadyExists = favourites.some((item) => item.id === student.id);
-    if (!alreadyExists) {
+    let alreadyExists = false;
+
+    favourites.forEach((item) => {
+      if (item.id === student.id) {
+        alreadyExists = true;
+      }
+    });
+
+    if (alreadyExists) {
+      return;
+    } else {
       setFavourites([...favourites, student]);
     }
   };
 
   const removeFromFavourite = (id) => {
-    const updatedList = favourites.filter((item) => item.id !== id);
-    setFavourites(updatedList);
+    const updatedList = [];
+    let favouriteWasFound = false;
+
+    favourites.forEach((item) => {
+      if (item.id === id) {
+        favouriteWasFound = true;
+      } else {
+        updatedList.push(item);
+      }
+    });
+
+    if (favouriteWasFound) {
+      setFavourites(updatedList);
+    } else {
+      setFavourites(favourites);
+    }
   };
 
   return (

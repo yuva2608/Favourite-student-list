@@ -7,7 +7,13 @@ function StudentList({ students, favourites, onAddFavourite }) {
 
       <div className="flex flex-col gap-3">
         {students.map((student) => {
-          const isFavourited = favourites.some((fav) => fav.id === student.id);
+          let isFavourited = false;
+
+          favourites.forEach((fav) => {
+            if (fav.id === student.id) {
+              isFavourited = true;
+            }
+          });
 
           return (
             <StudentCard
