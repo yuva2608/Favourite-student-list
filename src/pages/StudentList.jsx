@@ -1,32 +1,29 @@
 import StudentCard from "../components/studentCard";
+import { studentsData } from "../data/studentData";
+import { useStudentContext } from "../context/StudentContext";
 
-function StudentList({ students, favourites, onAddFavourite }) {
+function StudentList() {
+  const { favourites, addToFavourite } = useStudentContext();
+
   return (
     <div>
       <h3 className="text-lg font-bold text-slate-800 mb-4">All Students</h3>
 
       <div className="flex flex-col gap-3">
-        {students.map((student) => {
-          let isFavourited = false;
-
-          favourites.forEach((fav) => {
-            if (fav.id === student.id) {
-              isFavourited = true;
-            }
-          });
-
+        {studentsData.map((student) => {
+          const isFavourited = favourites.some((fav) => fav.id === student.id);
           return (
             <StudentCard
               key={student.id}
               student={student}
-              buttonText={isFavourited ? "Favourited" : "Favourite"}
+              buttonText={isFavourited ? "Favourited" : "Add to Favourite"}
               buttonStyle={
                 isFavourited
                   ? "bg-blue-600 brightness-50 cursor-not-allowed"
                   : "bg-blue-600 hover:bg-blue-700 cursor-pointer"
               }
               isDisabled={isFavourited}
-              onAction={() => onAddFavourite(student)}
+              onAction={() => addToFavourite(student)}
             />
           );
         })}

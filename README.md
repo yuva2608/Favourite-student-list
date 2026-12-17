@@ -12,6 +12,9 @@ A React.js web application for displaying and managing a favourite student list.
 ## ✨ Features
 
 - React component-based UI
+- Client-side navigation between the student and favourites pages
+- Shared favourite-student state managed with React Context
+- Duplicate prevention and the ability to remove favourites
 - Responsive styling with Tailwind CSS
 - Fast development using Vite
 

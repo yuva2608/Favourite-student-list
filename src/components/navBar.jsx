@@ -1,6 +1,9 @@
 import { NavLink } from "react-router-dom";
+import { useStudentContext } from "../context/StudentContext";
 
-function Navbar({ favCount }) {
+function Navbar() {
+  const { favourites } = useStudentContext();
+
   return (
     <nav className="flex flex-wrap items-center justify-between gap-4 bg-slate-900 text-white px-6 py-4 rounded-xl shadow-md mb-6">
       <h2 className="text-xl font-bold tracking-tight">Student Portal</h2>
@@ -29,7 +32,7 @@ function Navbar({ favCount }) {
             }`
           }
         >
-          Favourite List ({favCount})
+          Favourite List ({favourites.length})
         </NavLink>
       </div>
     </nav>

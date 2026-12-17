@@ -1,6 +1,9 @@
 import StudentCard from "../components/studentCard";
+import { useStudentContext } from "../context/StudentContext";
 
-function FavouriteList({ favourites, onRemoveFavourite }) {
+function FavouriteList() {
+  const { favourites, removeFromFavourite } = useStudentContext();
+
   return (
     <div>
       <h3 className="text-lg font-bold text-slate-800 mb-4">
@@ -20,7 +23,7 @@ function FavouriteList({ favourites, onRemoveFavourite }) {
               buttonText="Delete"
               buttonStyle="bg-red-600 hover:bg-red-700 cursor-pointer"
               isDisabled={false}
-              onAction={() => onRemoveFavourite(student.id)}
+              onAction={() => removeFromFavourite(student.id)}
             />
           ))}
         </div>
